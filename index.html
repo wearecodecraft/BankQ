@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>BankQ — Opening</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f3f7fd;color:#092653;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+    .launch{width:min(90%,380px);padding:34px 26px;text-align:center;background:#fff;border:1px solid #e2eaf5;border-radius:24px;box-shadow:0 18px 50px #09265312}
+    .brand{font-size:40px;font-weight:850;letter-spacing:-2px;color:#092653}.brand span{color:#0861e8}.message{margin:14px 0 0;color:#526783;font-size:14px}
+    .fallback{display:inline-block;margin-top:20px;color:#0861e8;font-weight:700}
+  </style>
+  <script>
+    (function(){
+      var firstVisitKey = "bankq_device_opened_v1";
+      var firstVisit = false;
+      try {
+        firstVisit = localStorage.getItem(firstVisitKey) !== "yes";
+        localStorage.setItem(firstVisitKey, "yes");
+      } catch (e) {
+        // If storage is unavailable, safely show Welcome rather than trapping the visitor.
+        firstVisit = true;
+      }
+      var target = firstVisit ? "screens/bankq_welcome_screen.html" : "screens/bankq_sign_in.html";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main class="launch">
+    <div class="brand">Bank<span>Q</span></div>
+    <p class="message">Opening BankQ…</p>
+    <a class="fallback" href="screens/bankq_welcome_screen.html">Continue to BankQ</a>
+  </main>
+</body>
+</html>
