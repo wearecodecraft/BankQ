@@ -106,13 +106,14 @@ nav button{border:0;background:none;color:#8290a4;font-size:10px;display:grid;ga
 <p class="version">BankQ Prototype · Version 1.0</p>
 </main>
 <nav aria-label="Bottom navigation">
-<button><strong>⌂</strong>Home</button>
-<button><strong>⌕</strong>Branches</button>
-<button><strong>▦</strong>Check-in</button>
+<button data-tab="Home"><i>⌂</i>Home</button>
+<button  data-tab="Branches"><i>▥</i>Branches</button>
+<button data-tab="Rewards"><i>♙</i>Rewards</button>
 <button><strong>◷</strong>History</button>
 <button class="active"><strong>◉</strong>Profile</button>
 </nav>
 </div>
+
 <script>
 (() => {
   const status = (message, isError=false) => {
