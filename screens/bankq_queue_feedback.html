@@ -65,7 +65,7 @@ nav .current{color:var(--blue);font-weight:800}
 <div class="header-title">Queue Feedback</div><div class="bell" aria-label="Notifications">♧</div>
 </header>
 <main>
-<div class="branch"><div class="pin">📍</div><div><strong>Access Bank — Uyo</strong><small>Feedback for your current visit</small></div></div>
+<div class="branch"><div class="pin">📍</div><div><strong>Loading verified branch…</strong><small>Checking your verified visit</small></div></div>
 <div class="progress" id="progress" aria-label="Question progress"></div>
 <section class="question-card" id="question-card" aria-live="polite"></section>
 <div class="note">🎁 Eligible verified feedback earns BankQ points.</div>
@@ -108,9 +108,10 @@ function render(){
  }else{showSuccess()}
 }
 async function showSuccess(){
+ let result;
  try {
   if(!window.bankqSaveQueueReport) throw new Error("Please sign in and wait for BankQ data to load before submitting.");
-  await window.bankqSaveQueueReport({
+  result = await window.bankqSaveQueueReport({
    people_ahead: answers[0],
    crowd_level: answers[1],
    service_speed: answers[2],
@@ -122,7 +123,7 @@ async function showSuccess(){
   return;
  }
  drawProgress();
- card.innerHTML=`<div class="success"><div class="check">✓</div><h2>Thank you for your feedback!</h2><p>Your feedback has been saved to BankQ. Any reward points are handled separately after verification.</p><button class="next" id="again" type="button">Start again</button></div>`;
+ card.innerHTML=`<div class="success"><div class="check">✓</div><h2>Thank you for your feedback!</h2><p>${result.reward_eligible ? `You submitted within 10 minutes and earned ${result.points_awarded} reward points.` : "Your feedback was saved. The 10-minute reward window has passed, so no reward points were added."}</p><button class="next" id="again" type="button">Start again</button></div>`;
  document.getElementById("again").addEventListener("click",()=>{step=0;answers=Array(questions.length).fill("");comment="";render()});
 }
 render();
